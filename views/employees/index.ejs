@@ -1,0 +1,13 @@
+<h1>Employee List</h1>
+<a href="/employees/new">Add Employee</a>
+<ul>
+  <% employees.forEach(emp => { %>
+    <li>
+      <%= emp.name %> <%= emp.surname %> — <%= emp.department.name %>
+      <a href="/employees/<%= emp._id %>/edit">Edit</a>
+      <form action="/employees/<%= emp._id %>?_method=DELETE" method="POST" style="display:inline;">
+        <button type="submit">Delete</button>
+      </form>
+    </li>
+  <% }) %>
+</ul>

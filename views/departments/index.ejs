@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Departments</title>
+</head>
+<body>
+  <h1>Departments</h1>
+
+  <a href="/departments/new">+ Add New Department</a>
+  <ul>
+    <% departments.forEach(dept => { %>
+      <li><%= dept.name %></li>
+    <% }) %>
+  </ul>
+
+  <br>
+  <a href="/employees">← Back to Employee List</a>
+</body>
+</html>

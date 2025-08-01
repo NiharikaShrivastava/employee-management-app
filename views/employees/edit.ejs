@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Edit Employee</title>
+</head>
+<body>
+  <h1>Edit Employee: <%= employee.name %> <%= employee.surname %></h1>
+
+  <form action="/employees/<%= employee._id %>?_method=PUT" method="POST">
+    <label for="name">First Name:</label><br>
+    <input type="text" name="name" value="<%= employee.name %>" required><br><br>
+
+    <label for="surname">Surname:</label><br>
+    <input type="text" name="surname" value="<%= employee.surname %>" required><br><br>
+
+    <label for="department">Department:</label><br>
+    <select name="department" required>
+      <% departments.forEach(dept => { %>
+        <option value="<%= dept._id %>" <%= dept._id.toString() === employee.department.toString() ? 'selected' : '' %>>
+          <%= dept.name %>
+        </option>
+      <% }) %>
+    </select><br><br>
+
+    <button type="submit">Update Employee</button>
+  </form>
+
+  <br>
+  <a href="/employees">← Back to Employee List</a>
+</body>
+</html>
